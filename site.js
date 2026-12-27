@@ -82,6 +82,6 @@ q('#copyBtn').onclick=async()=>{
  let ok=false;
  try{await navigator.clipboard.writeText(message.value);ok=true}
  catch{message.focus();message.select();try{ok=document.execCommand('copy')}catch{}}
- q('#status').textContent=ok?'Скопировано. Вставьте текст в чат на Авито.':'Выделите текст и скопируйте его вручную.';
+ q('#status').textContent=ok?'Скопировано. Вставьте текст в чат на Авито или во ВКонтакте.':'Выделите текст и скопируйте его вручную.';
 };
 selectJob();

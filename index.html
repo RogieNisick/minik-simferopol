@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Аренда мини-экскаватора в Симферополе — МИНИК | Траншеи, котлованы, бурение</title>
 <meta name="description" content="Услуги мини-экскаватора в Симферополе с оператором (Yanmar B25V и B27). Копка траншей, котлованов, планировка участка, корчевание пней, бурение лунок Ø 15 и 30 см. 14 000 ₽ за 3 часа ковшом с доставкой по городу. +7 978 292-30-95.">
 <meta name="keywords" content="мини-экскаватор Симферополь, аренда мини-экскаватора Симферополь, услуги мини-экскаватора Крым, копка траншей Симферополь, бурение лунок ямобур Симферополь, планировка участка, МИНИК">
@@ -28,8 +29,8 @@
   "alternateName": "МИНИК Симферополь",
   "url": "https://rogienisick.github.io/minik-simferopol/",
   "image": "https://rogienisick.github.io/minik-simferopol/og-cover.jpg",
-  "telephone": "+7-978-292-30-95",
-  "priceRange": "14000-30000 RUB",
+  "telephone": "+79782923095",
+  "priceRange": "14000-65000 RUB",
   "areaServed": {
     "@type": "City",
     "name": "Симферополь"
@@ -46,17 +47,11 @@
     "opens": "08:00",
     "closes": "21:00"
   }],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "3"
-  },
   "sameAs": [
     "https://vk.ru/minik_simferopol",
     "https://vk.com/minik_simferopol",
     "https://www.avito.ru/simferopol/predlozheniya_uslug/uslugi_miniekskavatora_8408938906",
-    "https://exkavator.ru/trade/lot/924484/0-yanmar_b25v/",
-    "https://perevozka24.com/ts/rent_mini-ekskavatory-908153"
+    "https://exkavator.ru/trade/lot/924484/0-yanmar_b25v/"
   ]
 }
 </script>
@@ -168,10 +163,12 @@
 </section></main>
 <footer><div class="wrap row"><a class="logo" href="#top"><img src="mark.svg" width="39" height="39" alt="">МИНИК</a><span>Симферополь · Ежедневно с 08:00 до 21:00</span></div></footer>
 <dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form>
-<h3 id="title">Отправить заявку</h3><p>Оставьте телефон — заявка сразу придёт оператору, либо скопируйте расчёт в Авито или ВКонтакте.</p>
-<div class="leadFields"><label>Ваше имя<input id="leadName" type="text" autocomplete="name" placeholder="Например, Алексей"></label><label>Телефон для связи *<input id="leadPhone" type="tel" autocomplete="tel" placeholder="+7 978 ..."></label></div>
-<label for="message">Детали расчёта</label><textarea id="message" rows="6"></textarea>
-<div class="leadActions"><button class="btn primary" id="sendLeadBtn" type="button">Отправить оператору <svg><use href="#arrow"/></svg></button><button class="btn secondary" id="copyBtn" type="button">Скопировать <svg><use href="#copy"/></svg></button></div><span role="status" id="status"></span>
+<h3 id="title">Отправить заявку</h3><p>При отправке имя, телефон и детали расчёта передаются оператору. Расчёт также можно скопировать для чата на Авито или во ВКонтакте.</p>
+<form id="leadForm" method="dialog">
+<div class="leadFields"><label>Ваше имя<input id="leadName" type="text" autocomplete="name" maxlength="120" placeholder="Например, Алексей"></label><label>Телефон для связи<input id="leadPhone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+7 978 ..."></label></div>
+<label for="message">Детали расчёта</label><textarea id="message" rows="6" maxlength="2000"></textarea>
+<div class="leadActions"><button class="btn primary" id="sendLeadBtn" type="submit" disabled>Отправить оператору <svg><use href="#arrow"/></svg></button><button class="btn secondary" id="copyBtn" type="button">Скопировать <svg><use href="#copy"/></svg></button></div><span role="status" id="status"></span>
+</form>
 <div class="leadLinks"><a class="external" href="https://vk.ru/minik_simferopol" target="_blank" rel="noopener" data-track="vk">Написать во ВКонтакте <svg><use href="#out"/></svg></a><a class="external" href="https://www.avito.ru/simferopol/predlozheniya_uslug/uslugi_miniekskavatora_8408938906" target="_blank" rel="noopener" data-track="avito">Открыть Авито <svg><use href="#out"/></svg></a></div>
 </dialog>
 </body></html>

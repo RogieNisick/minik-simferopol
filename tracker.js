@@ -1,66 +1,83 @@
 (() => {
-  // Облачный сервер статистики и заявок МИНИК (Render 24/7)
-  const DEFAULT_API_BASE = "https://minik-bot.onrender.com";
-
+  const API_BASE = "https://minik-bot.onrender.com";
   const params = new URLSearchParams(location.search);
-  const apiOverride = params.get("api");
-  const API_BASE = (apiOverride || window.MINIK_API_BASE || DEFAULT_API_BASE).replace(/\/+$/, "");
+  const referrer = readReferrer();
+
+  function readReferrer() {
+    try {
+      const url = new URL(document.referrer);
+      if (url.protocol === "https:" || url.protocol === "http:") return url;
+    } catch {}
+    return null;
+  }
+
+  function sessionGet(key) {
+    try { return sessionStorage.getItem(key); } catch { return null; }
+  }
+
+  function sessionSet(key, value) {
+    try { sessionStorage.setItem(key, value); } catch {}
+  }
 
   function detectSource() {
-    const utm = (params.get("utm_source") || params.get("src") || "").trim().toLowerCase();
-    if (utm) {
-      sessionStorage.setItem("minik_src", utm);
-      return utm;
-    }
-    const saved = sessionStorage.getItem("minik_src");
-    if (saved) return saved;
-    const ref = (document.referrer || "").toLowerCase();
+    const utm = (params.get("utm_source") || params.get("src") || "").trim().toLowerCase().slice(0, 64);
+    if (utm) return utm;
+    const saved = sessionGet("minik_src");
+    if (saved) return saved.slice(0, 64);
+    const host = referrer?.hostname || "";
+    const isDomain = domain => host === domain || host.endsWith("." + domain);
     let src = "direct";
-    if (ref.includes("vk.com") || ref.includes("vk.ru")) src = "vk";
-    else if (ref.includes("avito.ru")) src = "avito";
-    else if (ref.includes("yandex.") || ref.includes("ya.ru")) src = "yandex_search";
-    else if (ref.includes("profi.ru")) src = "profi";
-    else if (ref.includes("perevozka24")) src = "perevozka24";
-    else if (ref.includes("exkavator.ru")) src = "exkavator";
-    else if (ref.includes("google.")) src = "google_search";
-    else if (ref) src = "referral";
-    sessionStorage.setItem("minik_src", src);
+    if (isDomain("vk.com") || isDomain("vk.ru")) src = "vk";
+    else if (isDomain("avito.ru")) src = "avito";
+    else if (isDomain("ya.ru") || /(^|\.)yandex\.(ru|com|by|kz|uz|com\.tr)$/.test(host)) src = "yandex_search";
+    else if (isDomain("profi.ru")) src = "profi";
+    else if (isDomain("perevozka24.com") || isDomain("perevozka24.ru")) src = "perevozka24";
+    else if (isDomain("exkavator.ru")) src = "exkavator";
+    else if (/(^|\.)google\.(com|[a-z]{2}|(?:co|com)\.[a-z]{2})$/.test(host)) src = "google_search";
+    else if (host) src = "referral";
     return src;
   }
 
   const source = detectSource();
-  const campaign = (params.get("utm_campaign") || "").trim();
-  const medium = (params.get("utm_medium") || "").trim();
+  sessionSet("minik_src", source);
+  const campaign = (params.get("utm_campaign") || "").trim().slice(0, 128);
+  const medium = (params.get("utm_medium") || "").trim().slice(0, 64);
+  const eventUrl = API_BASE + "/api/event";
 
   function sendEvent(eventName, meta = {}) {
-    if (!API_BASE) return;
     const payload = JSON.stringify({
       event: eventName,
       source,
       campaign,
       medium,
-      path: location.pathname,
-      referrer: document.referrer || "",
+      path: location.pathname.slice(0, 256),
+      referrer: referrer?.origin.slice(0, 512) || "",
       meta
     });
-    const url = API_BASE + "/api/event";
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: "application/json" });
-      navigator.sendBeacon(url, blob);
-    } else {
-      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+    if (eventName !== "visit") {
+      try {
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon?.(eventUrl, blob)) return;
+      } catch {}
     }
+
+    fetch(eventUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: payload,
+      keepalive: true,
+      credentials: "omit",
+      redirect: "error"
+    }).then(response => {
+      if (eventName === "visit" && response.ok) sessionSet("minik_visit_sent", "1");
+    }).catch(() => {});
   }
 
-  // 1 визит на сессию
-  if (!sessionStorage.getItem("minik_visit_sent")) {
-    sessionStorage.setItem("minik_visit_sent", "1");
-    sendEvent("visit");
-  }
+  if (!sessionGet("minik_visit_sent")) sendEvent("visit");
 
   // Клики по телефону, ВК, Авито
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
+    const a = e.target.closest?.("a");
     if (!a) return;
     const href = a.getAttribute("href") || "";
     const tag = a.dataset.track || "";
@@ -78,43 +95,57 @@
     });
   }
 
-  // Отправка заявки напрямую в Telegram-бота
+  const leadForm = document.querySelector("#leadForm");
   const sendBtn = document.querySelector("#sendLeadBtn");
   const statusEl = document.querySelector("#status");
-  if (sendBtn) {
-    sendBtn.addEventListener("click", async () => {
+  if (leadForm && sendBtn && statusEl) {
+    let submittedBody;
+    leadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (sendBtn.disabled) return;
       const name = (document.querySelector("#leadName")?.value || "").trim();
-      const phone = (document.querySelector("#leadPhone")?.value || "").trim();
+      const phoneEl = document.querySelector("#leadPhone");
+      const phone = phoneEl.value.trim();
       const text = (document.querySelector("#message")?.value || "").trim();
       const total = document.querySelector("#total")?.textContent || "";
       const hours = document.querySelector("#hours")?.textContent || "";
 
-      if (phone.replace(/\D/g, "").length < 10) {
-        statusEl.textContent = "Укажите номер телефона (10–11 цифр), чтобы оператор смог перезвонить.";
-        document.querySelector("#leadPhone")?.focus();
+      const digits = phone.replace(/\D/g, "");
+      if (!/^([78]?[0-9]{10})$/.test(digits) || !/^\+?[\d\s()-]+$/.test(phone)) {
+        statusEl.textContent = "Укажите номер телефона из 10–11 цифр, чтобы оператор смог перезвонить.";
+        phoneEl.focus();
         return;
       }
 
-      if (!API_BASE) {
-        statusEl.textContent = "Онлайн-отправка подключается. Нажмите «Скопировать» и отправьте во ВКонтакте/Авито или позвоните +7 978 292-30-95.";
+      const body = JSON.stringify({ name, phone, message: text, total, hours, source, campaign, medium });
+      if (body === submittedBody) {
+        statusEl.textContent = "Эта заявка уже принята. Оператор свяжется с вами по указанному телефону.";
         return;
       }
 
       sendBtn.disabled = true;
       statusEl.textContent = "Отправляем заявку оператору…";
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 60000);
       try {
         const res = await fetch(API_BASE + "/api/lead", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, message: text, total, hours, source, campaign, medium })
+          body,
+          credentials: "omit",
+          redirect: "error",
+          signal: controller.signal
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        statusEl.textContent = "Заявка отправлена! Оператор свяжется с вами в ближайшее время.";
+        if (!res.ok || (await res.json())?.ok !== true) throw new Error("Lead rejected");
+        submittedBody = body;
+        statusEl.textContent = "Заявка принята. Оператор свяжется с вами по указанному телефону.";
       } catch {
-        statusEl.textContent = "Не удалось отправить онлайн. Скопируйте текст ниже или позвоните +7 978 292-30-95.";
+        statusEl.textContent = "Сайт не получил подтверждение заявки. Скопируйте расчёт для чата или позвоните +7 978 292-30-95.";
       } finally {
+        clearTimeout(timeout);
         sendBtn.disabled = false;
       }
     });
+    sendBtn.disabled = false;
   }
 })();
