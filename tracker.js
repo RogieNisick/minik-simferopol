@@ -1,6 +1,6 @@
 (() => {
-  // После деплоя облачного бота укажите его базовый URL, например: "https://minik-bot.onrender.com"
-  const DEFAULT_API_BASE = "";
+  // Облачный сервер статистики и заявок МИНИК (Render 24/7)
+  const DEFAULT_API_BASE = "https://minik-bot.onrender.com";
 
   const params = new URLSearchParams(location.search);
   const apiOverride = params.get("api");
