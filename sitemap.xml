@@ -2,8 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rogienisick.github.io/minik-simferopol/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rogienisick.github.io/minik-simferopol/kopka-transhey.html</loc>
+  </url>
+  <url>
+    <loc>https://rogienisick.github.io/minik-simferopol/kopka-kotlovanov.html</loc>
+  </url>
+  <url>
+    <loc>https://rogienisick.github.io/minik-simferopol/planirovka-uchastka.html</loc>
+  </url>
+  <url>
+    <loc>https://rogienisick.github.io/minik-simferopol/burenie-lunok.html</loc>
   </url>
 </urlset>

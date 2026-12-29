@@ -34,14 +34,21 @@
     else if (isDomain("perevozka24.com") || isDomain("perevozka24.ru")) src = "perevozka24";
     else if (isDomain("exkavator.ru")) src = "exkavator";
     else if (/(^|\.)google\.(com|[a-z]{2}|(?:co|com)\.[a-z]{2})$/.test(host)) src = "google_search";
-    else if (host) src = "referral";
+    else if (host && host !== location.hostname) src = "referral";
     return src;
   }
 
   const source = detectSource();
   sessionSet("minik_src", source);
-  const campaign = (params.get("utm_campaign") || "").trim().slice(0, 128);
-  const medium = (params.get("utm_medium") || "").trim().slice(0, 64);
+  const tagged = params.has("utm_source") || params.has("src");
+  function attribution(key, max) {
+    const saved = tagged ? "" : sessionGet("minik_" + key);
+    const value = (params.get(key) ?? saved ?? "").trim().slice(0, max);
+    sessionSet("minik_" + key, value);
+    return value;
+  }
+  const campaign = attribution("utm_campaign", 128);
+  const medium = attribution("utm_medium", 64);
   const eventUrl = API_BASE + "/api/event";
 
   function sendEvent(eventName, meta = {}) {

@@ -1,9 +1,9 @@
 const q = selector => document.querySelector(selector);
 const jobs = [
- ['Траншеи и дренаж', ['Длина, м','Ширина, см','Глубина, см'], 'Укажите размеры траншеи для расчёта объёма грунта.'],
- ['Котлованы и ямы', ['Длина, м','Ширина, м','Глубина, м'], 'Для прямоугольной ямы укажите размеры по краям и глубину.'],
- ['Планировка участка', ['Длина, м','Ширина, м'], 'Укажите размеры рабочей части участка.'],
- ['Бурение лунок', ['Лунок, шт.','Диаметр, см','Глубина, см'], 'Для забора укажите число лунок, диаметр и глубину.'],
+ ['Траншеи и дренаж', ['Длина, м','Ширина, см','Глубина, см'], 'Укажите размеры траншеи для расчёта объёма грунта.', 'trench'],
+ ['Котлованы и ямы', ['Длина, м','Ширина, м','Глубина, м'], 'Для прямоугольной ямы укажите размеры по краям и глубину.', 'excavation'],
+ ['Планировка участка', ['Длина, м','Ширина, м'], 'Укажите размеры рабочей части участка.', 'grading'],
+ ['Бурение лунок', ['Лунок, шт.','Диаметр, см','Глубина, см'], 'Для забора укажите число лунок, диаметр и глубину.', 'drilling'],
  ['Корчевание пней', ['Пней, шт.','Диаметр, см'], 'Укажите количество пней и примерный диаметр самого крупного.'],
  ['Копка колодцев', ['Диаметр, м','Глубина, м'], 'Укажите желаемые размеры, чтобы уточнить возможность работ.']
 ];
@@ -13,7 +13,9 @@ const time = q('#time'), message = q('#message'), modal = q('dialog');
 const drafts = new Map();
 const dimensions = jobs.map(()=>[]);
 let current;
-q('#jobs').innerHTML = jobs.map(([title],i)=>`<label><input type="radio" name="job" value="${i}" ${i===0?'checked':''}><span>${title}</span><small>от ${currency(i===3?20000:14000)}</small></label>`).join('');
+const requestedJob = new URLSearchParams(location.search).get('job');
+const initialJob = Math.max(0, jobs.findIndex(([, , , slug]) => slug === requestedJob));
+q('#jobs').innerHTML = jobs.map(([title],i)=>`<label><input type="radio" name="job" value="${i}" ${i===initialJob?'checked':''}><span>${title}</span><small>от ${currency(i===3?20000:14000)}</small></label>`).join('');
 function selectJob(){
  const i = +q('[name="job"]:checked').value;
  q('#dimensions').innerHTML = jobs[i][1].map((name,j)=>{
