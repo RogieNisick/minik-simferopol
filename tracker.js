@@ -61,6 +61,9 @@
     let src = "direct";
     if (isDomain("vk.com") || isDomain("vk.ru")) src = "vk";
     else if (isDomain("avito.ru")) src = "avito";
+    else if (isDomain("uslugi.yandex.ru") || isDomain("uslugi.yandex.com")) src = "yandex_uslugi";
+    else if (isDomain("maps.yandex.ru") || isDomain("maps.yandex.com") ||
+      (/^yandex\.(ru|com)$/.test(host) && /^\/(maps|profile)(\/|$)/.test(referrer.pathname))) src = "yandex_maps";
     else if (isDomain("ya.ru") || /(^|\.)yandex\.(ru|com|by|kz|uz|com\.tr)$/.test(host)) src = "yandex_search";
     else if (isDomain("profi.ru")) src = "profi";
     else if (isDomain("perevozka24.com") || isDomain("perevozka24.ru")) src = "perevozka24";
