@@ -145,15 +145,15 @@
 <div id="dimensions"></div>
 <div id="quantity" role="status"></div>
 <p id="equipment"></p>
-<div class="hours"><label for="time">Примерное время работы</label><div><button id="minus" aria-label="Уменьшить на час">−</button><output for="time" id="hours">3 ч</output><button id="plus" aria-label="Увеличить на час">+</button></div></div>
-<input type="range" id="time" min="1" max="12" value="3" aria-describedby="minimum">
+<div class="hours"><label for="time">Примерное время работы</label><div><button id="minus" disabled aria-label="Уменьшить на час">−</button><output for="time" id="hours">3 ч</output><button id="plus" disabled aria-label="Увеличить на час">+</button></div></div>
+<input type="range" id="time" disabled min="1" max="12" value="3" aria-describedby="minimum">
 <div class="ends"><span>1 ч</span><span>12 ч</span></div>
 </div>
 <aside><div class="tag">Предварительный расчёт</div>
-<div class="price" id="total" aria-live="polite">14 000 ₽</div>
+<div class="price" id="total" aria-live="polite">…</div>
 <div id="formula"></div>
-<p id="minimum">Минимальный заказ с ковшом включает три часа работы и доставку по Симферополю.</p>
-<button class="btn primary" id="prepare">Подготовить заявку <svg><use href="#arrow"/></svg></button>
+<p id="minimum">До 3 часов с доставкой по Симферополю — 14 000 ₽ с ковшом или 20 000 ₽ с гидробуром.</p>
+<button class="btn primary" id="prepare" disabled>Подготовить заявку <svg><use href="#arrow"/></svg></button>
 <a class="external" href="tel:+79782923095">Уточнить время по телефону <svg><use href="#out"/></svg></a>
 </aside>
 </div></section>

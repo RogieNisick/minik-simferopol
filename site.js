@@ -87,3 +87,4 @@ q('#copyBtn').onclick=async()=>{
  q('#status').textContent=ok?'Скопировано. Вставьте текст в чат на Авито или во ВКонтакте.':'Выделите текст и скопируйте его вручную.';
 };
 selectJob();
+time.disabled = false;
