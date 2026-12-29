@@ -2,6 +2,38 @@
   const API_BASE = "https://minik-bot.onrender.com";
   const params = new URLSearchParams(location.search);
   const referrer = readReferrer();
+  const counter = 116275344;
+  const live = location.origin === "https://rogienisick.github.io" &&
+    location.pathname.startsWith("/minik-simferopol/");
+
+  // Send only the landing URL and campaign tags. Never pass form fields to goals.
+  if (live) {
+    try {
+      const page = new URL(location.origin + location.pathname);
+      for (const key of ["utm_source", "utm_campaign", "utm_medium", "job"]) {
+        const value = params.get(key);
+        if (value && /^[\p{L}\d_-]{1,64}$/u.test(value)) page.searchParams.set(key, value);
+      }
+      window.ym = window.ym || function () {
+        (window.ym.a = window.ym.a || []).push(arguments);
+      };
+      window.ym.l = Date.now();
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://mc.yandex.ru/metrika/tag.js?id=" + counter;
+      document.head.append(tag);
+      window.ym(counter, "init", {
+        url: page.href, referrer: referrer?.origin || "", webvisor: false,
+        clickmap: false, trackLinks: false, accurateTrackBounce: true
+      });
+    } catch { /* Analytics must never block the calculator or form. */ }
+  }
+
+  function goal(name) {
+    if (live) {
+      try { window.ym?.(counter, "reachGoal", name); } catch {}
+    }
+  }
 
   function readReferrer() {
     try {
@@ -52,6 +84,7 @@
   const eventUrl = API_BASE + "/api/event";
 
   function sendEvent(eventName, meta = {}) {
+    if (eventName !== "visit") goal(eventName);
     const payload = JSON.stringify({
       event: eventName,
       source,
@@ -145,6 +178,7 @@
         });
         if (!res.ok || (await res.json())?.ok !== true) throw new Error("Lead rejected");
         submittedBody = body;
+        if (digits.slice(-10) !== "0000000000") goal("lead_delivered");
         statusEl.textContent = "Заявка принята. Оператор свяжется с вами по указанному телефону.";
       } catch {
         statusEl.textContent = "Сайт не получил подтверждение заявки. Скопируйте расчёт для чата или позвоните +7 978 292-30-95.";

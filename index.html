@@ -175,7 +175,7 @@
 <footer><div class="wrap row"><a class="logo" href="#top"><img src="mark.svg" width="39" height="39" alt="">МИНИК</a><span>Симферополь · Ежедневно с 08:00 до 21:00</span></div></footer>
 <dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form>
 <h3 id="title">Отправить заявку</h3><p>При отправке имя, телефон и детали расчёта передаются оператору. Расчёт также можно скопировать для чата на Авито или во ВКонтакте.</p>
-<form id="leadForm" method="dialog">
+<form id="leadForm" method="dialog" class="ym-disable-keys">
 <div class="leadFields"><label>Ваше имя<input id="leadName" type="text" autocomplete="name" maxlength="120" placeholder="Например, Алексей"></label><label>Телефон для связи<input id="leadPhone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+7 978 ..."></label></div>
 <label for="message">Детали расчёта</label><textarea id="message" rows="6" maxlength="2000"></textarea>
 <div class="leadActions"><button class="btn primary" id="sendLeadBtn" type="submit" disabled>Отправить оператору <svg><use href="#arrow"/></svg></button><button class="btn secondary" id="copyBtn" type="button">Скопировать <svg><use href="#copy"/></svg></button></div><span role="status" id="status"></span>
