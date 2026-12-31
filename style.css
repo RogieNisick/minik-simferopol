@@ -292,3 +292,17 @@ h1{font-size:min(7.25vw,114px,13vh)}
 @media(max-width:450px){.service-directory .service-links{grid-template-columns:1fr}}
 
 
+
+.work-shot{display:block;margin:20px 0 0;border:0;padding:0}
+.work-photo{display:block;width:100%;height:auto;border-radius:10px}
+.work-shot figcaption{margin-top:6px;font-size:13px;color:#425349}
+.service-copy a{text-decoration:underline;text-underline-offset:3px}
+.service-directory .service-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+#access{padding:12px 0;border-block:1px solid var(--line);font-size:14px;margin-bottom:20px}
+#access summary{font-weight:700;cursor:pointer}
+#access summary span,#access p{color:#425349;font-weight:400}
+.access-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.access-fields label{font-size:13px;font-weight:700}
+.access-fields input{display:block;width:100%;min-width:0;margin-top:6px;border:1px solid var(--line);padding:10px;background:#fffcf6;font-size:16px;border-radius:6px}
+@media(max-width:900px){.service-directory .service-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.service-directory .service-links{grid-template-columns:1fr}.access-fields label{font-size:12px}}

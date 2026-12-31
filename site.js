@@ -4,7 +4,7 @@ const jobs = [
  ['Котлованы и ямы', ['Длина, м','Ширина, м','Глубина, м'], 'Для прямоугольной ямы укажите размеры по краям и глубину.', 'excavation'],
  ['Планировка участка', ['Длина, м','Ширина, м'], 'Укажите размеры рабочей части участка.', 'grading'],
  ['Бурение лунок', ['Лунок, шт.','Диаметр, см','Глубина, см'], 'Для забора укажите число лунок, диаметр и глубину.', 'drilling'],
- ['Корчевание пней', ['Пней, шт.','Диаметр, см'], 'Укажите количество пней и примерный диаметр самого крупного.'],
+ ['Корчевание пней', ['Пней, шт.','Диаметр, см'], 'Укажите количество пней и примерный диаметр самого крупного.', 'stumps'],
  ['Копка колодцев', ['Диаметр, м','Глубина, м'], 'Укажите желаемые размеры, чтобы уточнить возможность работ.']
 ];
 const format = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(n);
@@ -14,6 +14,10 @@ const drafts = new Map();
 const dimensions = jobs.map(()=>[]);
 let current;
 const requestedJob = new URLSearchParams(location.search).get('job');
+const access = q('#access');
+const accessFields = [...access.querySelectorAll('input')];
+if(new URLSearchParams(location.search).get('access')==='1') access.open=true;
+access.addEventListener('input', update);
 const initialJob = Math.max(0, jobs.findIndex(([, , , slug]) => slug === requestedJob));
 q('#jobs').innerHTML = jobs.map(([title],i)=>`<label><input type="radio" name="job" value="${i}" ${i===initialJob?'checked':''}><span>${title}</span><small>от ${currency(i===3?20000:14000)}</small></label>`).join('');
 function selectJob(){
@@ -41,13 +45,15 @@ function update(){
  const controls=Array.from(q('#dimensions').querySelectorAll('input,select'));
  const values=dimensions[index]=controls.map(el=>el.value);
  const numbers=values.map(Number);
- const invalid=controls.some(el=>!el.validity.valid);
+ const gate=accessFields.map(el=>el.value);
+ const badGate=accessFields.some(el=>!el.validity.valid);
+ const invalid=badGate||controls.some(el=>!el.validity.valid);
  let volume='';
  if(!invalid && numbers.every(n=>n>0) && index<3){
   const [a,b,c]=numbers;
   volume=index===2?'Площадь ≈ '+format(a*b)+' м²':'Объём грунта ≈ '+format(a*b*c/(index===0?10000:1))+' м³';
  }
- q('#quantity').textContent=invalid?'Проверьте размеры'+(drill?' и количество. Глубина бурения до 150 см.':'.'):volume;
+ q('#quantity').textContent=badGate?'Проверьте размеры въезда. Укажите целые сантиметры от 1 до 9999.':invalid?'Проверьте размеры'+(drill?' и количество. Глубина бурения до 150 см.':'.'):volume;
  q('#prepare').disabled=invalid;
  q('#detail').textContent=hint+' Размеры можно пропустить.';
  q('#equipment').textContent=drill?'Гидробур Ø 15 или 30 см. Глубина до 1,5 м.':index===2?'Планировочный ковш шириной 120 см.':'Ковши шириной 30, 35, 40, 50 и 60 см.';
@@ -63,11 +69,11 @@ function update(){
  q('#minus').disabled=hours<=1;
  q('#plus').disabled=hours>=12;
  time.style.setProperty('--done',(hours-1)*100/11+'%');
- current = JSON.stringify([index,hours,values]);
+ current = JSON.stringify([index,hours,values,gate]);
  const details=fields.map((label,j)=>values[j]?label+' — '+values[j]:'').filter(Boolean);
  message.value=drafts.get(current)??[
   'Здравствуйте! Интересует услуга «'+title+'» в Симферополе.',
-  'Район или улица — …','Когда нужно — …','Ширина въезда — …',
+  'Район или улица — …','Когда нужно — …',...(gate.some(Boolean) ? gate.map((n,j)=>n?['Ширина ворот','Самый узкий проход','Высота проезда'][j]+' — '+n+' см':'') : ['Ширина въезда — …']),
   ...(details.length?details:['Размеры и объём работ — …']),volume,
   'Примерно '+hours+' ч работы. По калькулятору с доставкой — '+currency(total)+'.',
   'Подскажите, свободна ли техника и какая будет итоговая стоимость по этому адресу?'

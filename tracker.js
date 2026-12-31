@@ -68,6 +68,11 @@
     else if (isDomain("profi.ru")) src = "profi";
     else if (isDomain("perevozka24.com") || isDomain("perevozka24.ru")) src = "perevozka24";
     else if (isDomain("exkavator.ru")) src = "exkavator";
+    else if (isDomain("stroyportal.ru")) src = "stroyportal";
+    else if (isDomain("instacrim.ru")) src = "instacrim";
+    else if (isDomain("flagma.ru")) src = "flagma";
+    else if (isDomain("drom.ru")) src = "drom";
+    else if (isDomain("2gis.ru") || isDomain("2gis.com")) src = "2gis";
     else if (/(^|\.)google\.(com|[a-z]{2}|(?:co|com)\.[a-z]{2})$/.test(host)) src = "google_search";
     else if (host && host !== location.hostname) src = "referral";
     return src;

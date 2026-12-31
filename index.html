@@ -127,10 +127,12 @@
 <div class="service-directory">
 <h3>Земляные работы в Симферополе</h3>
 <ul class="service-links">
-<li><a href="kopka-transhey.html"><strong>Копка траншей</strong><span>Под водопровод, кабель и дренаж</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="kopka-transhey.html"><strong>Копка траншей</strong><span>Под канализацию, воду, кабель и дренаж</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
 <li><a href="kopka-kotlovanov.html"><strong>Копка котлованов</strong><span>Под фундамент, септик и ёмкости</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
 <li><a href="planirovka-uchastka.html"><strong>Планировка участка</strong><span>Под двор, въезд и площадку</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
 <li><a href="burenie-lunok.html"><strong>Бурение лунок</strong><span>Под столбы забора, Ø 15 и 30 см</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="korchevanie-pney.html"><strong>Корчевание пней</strong><span>Как оценить объём работ по фото</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
+<li><a href="uzkiy-vezd.html"><strong>Узкий въезд во двор</strong><span>Как замерить ворота и проход</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li>
 </ul>
 </div>
 </section>
@@ -145,6 +147,15 @@
 <div id="dimensions"></div>
 <div id="quantity" role="status"></div>
 <p id="equipment"></p>
+<details id="access">
+<summary>Размеры въезда <span>· по желанию</span></summary>
+<p>Укажите свободный проём в сантиметрах. Оператор проверит, пройдёт ли техника. Если навеса нет, высоту можно пропустить.</p>
+<div class="access-fields">
+<label>Ворота, см<input type="number" min="1" max="9999" inputmode="numeric" placeholder="—"></label>
+<label>Проход, см<input type="number" min="1" max="9999" inputmode="numeric" placeholder="—"></label>
+<label>Высота, см<input type="number" min="1" max="9999" inputmode="numeric" placeholder="—"></label>
+</div>
+</details>
 <div class="hours"><label for="time">Примерное время работы</label><div><button id="minus" disabled aria-label="Уменьшить на час">−</button><output for="time" id="hours">3 ч</output><button id="plus" disabled aria-label="Увеличить на час">+</button></div></div>
 <input type="range" id="time" disabled min="1" max="12" value="3" aria-describedby="minimum">
 <div class="ends"><span>1 ч</span><span>12 ч</span></div>
